@@ -11,4 +11,6 @@
 
 # Welcome to the AIGS wiki!
 
+AIGS is a Java based framework to create simple board games like Chess, TicTacToe or Minesweeper.
+The system was invented by the University of Applied Sciences Northwestern Switzerland.
 
