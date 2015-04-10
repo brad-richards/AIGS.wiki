@@ -10,6 +10,6 @@ The most important pages in this Wiki are:
 
 [AIGS Architecture](AIGS-Architecture)
 
-[AIGS Tutorial](Tutorial:-Rock-Paper-Scissors)
+[AIGS Tutorial](AIGS-Tutorial)
 
 ...more documents will be added, as fast as I can type them in...
