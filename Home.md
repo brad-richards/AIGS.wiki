@@ -8,6 +8,8 @@ The most important pages in this Wiki are:
 
 [History, credits and license](History,-credits-and-license)
 
-Overview of AIGS
+[AIGS Architecture](AIGS-Architecture)
+
+[AIGS Tutorial](Tutorial:-Rock-Paper-Scissors)
 
 ...more documents will be added, as fast as I can type them in...
