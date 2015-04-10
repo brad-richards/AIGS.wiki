@@ -8,6 +8,8 @@ The AIGS code is open source, even if the license conditions are not (yet) expli
 
 ***
 
+## AIGS License
+
 Copyright 2015, FHNW, Prof. Dr. Brad Richards
 All rights reserved.
 
