@@ -32,11 +32,12 @@ The usage of all of these classes can best be understood by completing the AIGS 
 
 A complete game implementation consists of three or four Java packages. The word GAME below would be replaced by the name of the game being implemented:
 
-* _**org.fhnw.aigs.GAME.client**_ The client contains all classes that are used to display a game client and interact with the user. In particular, all GUI-related classes are part of this package. The most important classes in this package are `GAMEClientGame extends ClientGame`
+* _**org.fhnw.aigs.GAME.server**_ The server contains the classes that handle the game logic. The most important class is `GameLogic extends commons.Game`.
 
-* _**org.fhnw.aigs.GAME.commons**_ The commons contain all shared classes that are used both by the client and by the server. For example, information about the structure of the game must be understood by the client (in order to present correct information to the user) and by the server (in order to implement the game logic).
+* _**org.fhnw.aigs.GAME.commons**_ The commons contain all shared classes that are used both by the client and by the server. For example, information about the structure of the game must be understood by the client (in order to present correct information to the user) and by the server (in order to implement the game logic). Communication classes are derived from the class `commons.communication.Message`.
 
-* _**org.fhnw.aigs.GAME.server**_
-* _**Assets**_ (optional)
+* _**org.fhnw.aigs.GAME.client**_ The client contains all classes that are used to display a game client and interact with the user. In particular, all GUI-related classes are part of this package. The most important classes in this package are `GAMEClientGame extends gameHandling.ClientGame` and `Main` (or alternatively `GAMEMain`), which contains the main-Method.
+
+* _**Assets**_ (optional) The assets package contains resources (graphics, fonts, stylesheets, etc.) that are used by the game client to produce the GUI.
 
 The client, commons and server packages can be placed in the same project, or (for more complex games) can be in separate projects. The Assets-package would be in the same project as the client-package, since it contains resources used in the client GUI.
