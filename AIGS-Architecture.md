@@ -10,9 +10,9 @@ The AIGS Framework can be used by including to libraries (JAR files):
 
 * _**AIGS_Commons.jar**_ contains classes that are common to both client and server; in particular, classes necessary for client/server communication. These classes are in the following packages:
 
-+ adsf
+** adsf
 
-+ adsfasdf
+** adsfasdf
 
 * _**AIGS_BaseClient.jar**_ contains classes that provide basic functionality for a JavaFX-based game client. If working with Swing, there is an equivalent library _**AIGS_SwingBaseClient.jar**_. These libraries contain the packages _Assets.Basepatterns_, _Assets.Fonts_, _Assets.Stylesheets_ (only for JavaFX), _org.fhnw.aigs.client.GUI_, _org.fhnw.aigs.client.communication_, and_org.fhnw.aigs.client.gameHandling_.
 
