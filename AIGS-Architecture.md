@@ -26,7 +26,7 @@ The AIGS Framework can be used by including two libraries (JAR files):
 
     * _**org.fhnw.aigs.client.gameHandling**_ contains classes that can be used as the basis for the client game implementation.
 
-The usage of all of these classes can best be understood by completing the [AIGS Tutorial](Tutorial:-Rock-Paper-Scissors) on this wiki.
+The usage of all of these classes can best be understood by completing the [AIGS Tutorial](AIGS-Tutorial) on this wiki.
 
 ## Game structure
 
@@ -41,3 +41,12 @@ A complete game implementation consists of three or four Java packages. The word
 * _**Assets**_ (optional) The assets package contains resources (graphics, fonts, stylesheets, etc.) that are used by the game client to produce the GUI.
 
 The client, commons and server packages can be placed in the same project, or (for more complex games) can be in separate projects. The Assets-package would be in the same project as the client-package, since it contains resources used in the client GUI.
+
+## Computer players
+
+As the name AIGS (AI Game Server) suggests, AIGS is intended to support not only interactive clients, but also computer players. There are two possible ways to implement a computer player:
+
+* As a normal client. Instead of asking for inputs from the user, an AI client generates its own moves. Choose this method if you want to display the computer player's actions in a GUI.
+
+* As part of the game logic. When a game is started, it can accept registrations from clients. Missing players can then be provided on the server, in the form of computer players. The actions of these players will only be visible as they affect the interactive clients.
+
