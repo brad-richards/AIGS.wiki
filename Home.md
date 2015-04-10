@@ -6,7 +6,7 @@ AIGS (pronounced "eggs") is a Java based framework to create simple board games 
 
 The most important pages in this Wiki are:
 
-History and credits
+[History, credits and license](History,-credits-and-license)
 
 Overview of AIGS
 
