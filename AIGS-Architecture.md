@@ -2,11 +2,9 @@ AIGS is a classic client/server system: distributed game clients communicate wit
 
 The AIGS framework in this repository provides the basic functionality required for implemented all components of a game. The developer makes use of this functionality by extending existing classes and adding game-specific functionality. Ultimately, to play a new game, the game will be compiled into a JAR file; this JAR-file can be installed on the server (in the _**gamelibs**_ directory) as a game-module, and also used as the game client.
 
-# Game structure
+## AIGS Libraries
 
-## Prepared Libraries
-
-The AIGS Framework can be used by including to libraries (JAR files):
+The AIGS Framework can be used by including two libraries (JAR files):
 
 * _**AIGS_Commons.jar**_ contains classes that are common to both client and server; in particular, classes necessary for client/server communication. These classes are in the following packages:
 
@@ -29,3 +27,16 @@ The AIGS Framework can be used by including to libraries (JAR files):
     * _**org.fhnw.aigs.client.gameHandling**_ contains classes that can be used as the basis for the client game implementation.
 
 The usage of all of these classes can best be understood by completing the AIGS tutorial on this wiki.
+
+## Game structure
+
+A complete game implementation consists of three or four Java packages. The word GAME below would be replaced by the name of the game being implemented:
+
+* _**org.fhnw.aigs.GAME.client**_ The client contains all classes that are used to display a game client and interact with the user. In particular, all GUI-related classes are part of this package. The most important classes in this package are <GAMEClientGame extends ClientGame>
+
+* _**org.fhnw.aigs.GAME.commons**_ The commons contain all shared classes that are used both by the client and by the server. For example, information about the structure of the game must be understood by the client (in order to present correct information to the user) and by the server (in order to implement the game logic).
+
+* _**org.fhnw.aigs.GAME.server**_
+* _**Assets**_ (optional)
+
+The client, commons and server packages can be placed in the same project, or (for more complex games) can be in separate projects. The Assets-package would be in the same project as the client-package, since it contains resources used in the client GUI.
