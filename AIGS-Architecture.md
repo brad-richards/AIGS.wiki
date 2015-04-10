@@ -26,7 +26,7 @@ The AIGS Framework can be used by including two libraries (JAR files):
 
     * _**org.fhnw.aigs.client.gameHandling**_ contains classes that can be used as the basis for the client game implementation.
 
-The usage of all of these classes can best be understood by completing the AIGS tutorial on this wiki.
+The usage of all of these classes can best be understood by completing the [AIGS tutorial](Tutorial:-Rock-Paper-Scissors) on this wiki.
 
 ## Game structure
 
