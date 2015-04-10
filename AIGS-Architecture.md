@@ -32,7 +32,7 @@ The usage of all of these classes can best be understood by completing the AIGS 
 
 A complete game implementation consists of three or four Java packages. The word GAME below would be replaced by the name of the game being implemented:
 
-* _**org.fhnw.aigs.GAME.client**_ The client contains all classes that are used to display a game client and interact with the user. In particular, all GUI-related classes are part of this package. The most important classes in this package are <GAMEClientGame extends ClientGame>
+* _**org.fhnw.aigs.GAME.client**_ The client contains all classes that are used to display a game client and interact with the user. In particular, all GUI-related classes are part of this package. The most important classes in this package are `GAMEClientGame extends ClientGame`
 
 * _**org.fhnw.aigs.GAME.commons**_ The commons contain all shared classes that are used both by the client and by the server. For example, information about the structure of the game must be understood by the client (in order to present correct information to the user) and by the server (in order to implement the game logic).
 
