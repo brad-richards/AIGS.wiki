@@ -6,9 +6,9 @@ In order to better show the client-server communication, a game will consist of 
 
 ## Layout
 
-![Rock-Paper-Scissors Layout](https://github.com/brad-richards/AIGS/blob/gh-pages/images/tutorial/Layout.png)
-
 The GUI is relatively simple: the game requires clickable fields for rock, paper and scissors. It must display what the opponent chooses (of course, this is only shown after the user has made a selection). Finally, the client must display the points that the two players have earned.
+
+![Rock-Paper-Scissors Layout](https://github.com/brad-richards/AIGS/blob/gh-pages/images/tutorial/Layout.png)
 
 There are many possible ways to create the GUI: VBox/HBox, GridPane, perhaps a BorderPane. The solution in this tutorial uses GridPanes, with a visual separatior between the player's and the opponent's information.
 
