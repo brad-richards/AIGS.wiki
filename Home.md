@@ -12,4 +12,6 @@ The most important pages in this Wiki are:
 
 [AIGS Tutorial](AIGS-Tutorial)
 
-...more documents will be added, as fast as I can type them in...
+This is open source software. You are free to use and modify the software, subject to the license conditions.
+
+We are not looking for direct code submissions to this repository, because a primary goal is to keep the AIGS platform simple. If you find errors, or wish to propose additional features, your suggestions are welcome.
