@@ -1,4 +1,4 @@
-![FHNW Logo](http://www.fhnw.ch/++resource++fhnw.web12theme.images/fhnw_fhnw_logo_en.png)
+![FHNW Logo](https://github.com/brad-richards/AIGS/blob/gh-pages/images/FHNW_logo.png)
 
 # Welcome to AIGS
 
