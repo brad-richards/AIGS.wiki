@@ -253,8 +253,75 @@ Note that AIGS uses XML for client-server communication. Any class whose objects
                 }    
             }
 
-* woof
+* `Class RockPaperScissorsResultMessage extends Message`
+    * `Message` is in package `org.fhnw.aigs.commons.communication`
+    * This message class is used by the server to inform the client of the result of a move. A move ends when both players have played, i.e., both have send a `RockPaperScissorsSelectionMessage` to the server.
+    * The message is client-specific: the player for one client is the opponent for the other client.
+    * The contents of this class depend on the planned GUI and game logic. In reality, this class was developed step-wise along with the game logic and the client. The result is a rather long class, simply because it contains so many getters and setters. _Many of these have been omitted from the code below, but they must exist for all attributes._
 
+            @XmlRootElement(name = "RockPaperScissorsResultMessage")
+            public class RockPaperScissorsResultMessage extends Message {
+                private RockPaperScissorsSymbol mySymbol;		// Symbol for our moves
+                private RockPaperScissorsSymbol opponentSymbol;	// Opponent's symbol
+                private int turn;								// Turn number (1, 2, ...)
+                private int myPoints;							// Our points
+                private int opponentPoints;						// Opponent's points
+                private String opponentName;					// Opponent's name
+                private boolean isLastTurn;						// Last turn = game over?
+                private String turnMessage;						// Result message
+                private GameState myState;						// Our status
+                
+                /**
+                 * Returns our symbol
+                 * @return Symbol-Object
+                 */
+                @XmlElement(name = "MySymbol")		// Parameter name for XML must be specified for the getter
+                public RockPaperScissorsSymbol getMySymbol() {
+                    return mySymbol;
+                }
+                
+                /**
+                 * Set our symbol
+                 * @param mySymbol Symbol-Object
+                 */
+                public void setMySymbol(RockPaperScissorsSymbol mySymbol) {
+                    this.mySymbol = mySymbol;
+                }
+                
+                _**--- other getters and setters ---**_
+                
+                /**
+                 * Empty constructor (required)
+                 */
+                RockPaperScissorsResultMessage() { }
+                
+                /**
+                 * Constructor with all parameters
+                 * @param myState  Our own status
+                 * @param lastTurn true, if last turn 
+                 * @param mySymbol Our symbol
+                 * @param opponentSymbol Opponent's symbol
+                 * @param opponentName Opponent's name
+                 * @param myPoints Our points
+                 * @param opponentPoints Opponent's points
+                 * @param turn Turn number
+                 * @param turnMessage Result message
+                 */
+                public RockPaperScissorsResultMessage(GameState myState, boolean lastTurn, RockPaperScissorsSymbol mySymbol, RockPaperScissorsSymbol opponentSymbol, String opponentName, int myPoints, int opponentPoints, int turn, String turnMessage) {
+                    super();
+                    this.setMyState(myState);
+                    this.setIsLastTurn(lastTurn);
+                    this.setMyPoints(myPoints);
+                    this.setMySymbol(mySymbol);
+                    this.setOpponentName(opponentName);
+                    this.setOpponentSymbol(opponentSymbol);
+                    this.setOpponentPoints(opponentPoints);
+                    this.setTurn(turn);
+                    this.setTurnMessage(turnMessage);
+                }
+            }
+
+asdfasdfasdf
 
 
 
