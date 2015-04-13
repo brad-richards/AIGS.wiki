@@ -34,14 +34,22 @@ Import existing projects. In Eclipse, for example, use the following steps:
 
 ## Start the server and test with two clients
 
-Start the server: In the project "AIGS Server", open package "common" and run "Main.java".
+Start the server: In the project `AIGS Server`, open package `common` and run `Main.java`.
 
 ![Start the AIGS server](https://github.com/brad-richards/AIGS/blob/gh-pages/images/gettingStarted/StartAIGS.png)
 
-You should now see the main AIGS window. At the top, it displays your current, public IP address. Assuming your firewall allows it, the server will accept connections both over the public IP address and over localhost (127.0.0.1). The default port number is 25123; this can be changed in the settings window (gear icon at the top-right).
+You should now see the main AIGS window. At the top, it displays your current, public IP address. Assuming your firewall allows it, the server will accept connections both over the public IP address and over localhost (127.0.0.1). The default port number is 25123; this can be changed in the settings window (gear icon at the top-right). When you are ready, click "Start AIGS".
 
 ![The AIGS server window](https://github.com/brad-richards/AIGS/blob/gh-pages/images/gettingStarted/RunningAIGS.png)
 
+Now go to the `TicTacToe` project, open the `client` package and run `TicTacToeMain.java`. Repeat this, so that you have two TicTacToe clients displayed on your screen.
 
+* In one client, enter a name for the party (the game), and a name for the player, then click "Create New Game".
 
+* In the other client, enter the same name for the party, a different name for the player, and click "Join Game".
 
+Both clients should fade to dark-grey. In the first client, click in the field to place an 'X'. Then it's the second client's turn.
+
+![The TicTacToe client](https://github.com/brad-richards/AIGS/blob/gh-pages/images/gettingStarted/TicTacToe.png)
+
+If you can play a game of TicTacToe, then AIGS is working correctly. At this point, you may want to follow the AIGS tutorial, to create a simple game.
