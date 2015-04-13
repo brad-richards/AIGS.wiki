@@ -161,7 +161,7 @@ Note that AIGS uses XML for client-server communication. Any class whose objects
               // RockPaperScissors has only two players
               private Player playerOne;
               private Player playerTwo;
-
+          
               /**
                * Return the first player
                * @return Player-Object
@@ -170,7 +170,7 @@ Note that AIGS uses XML for client-server communication. Any class whose objects
               public Player getPlayerOne() {
                   return playerOne;
               }
-
+          
               /**
                * Set the first player
                * @param playerOne Player-Object
@@ -178,7 +178,7 @@ Note that AIGS uses XML for client-server communication. Any class whose objects
               public void setPlayerOne(Player playerOne) {
                   this.playerOne = playerOne;
               }
-
+          
               /**
                * Return the second player
                * @return Player-Object
@@ -187,7 +187,7 @@ Note that AIGS uses XML for client-server communication. Any class whose objects
               public Player getPlayerTwo() {
                   return playerTwo;
               }
-
+          
               /**
                * Set the second player
                * @param playerTwo Player-Object
@@ -195,12 +195,12 @@ Note that AIGS uses XML for client-server communication. Any class whose objects
               public void setPlayerTwo(Player playerTwo) {
                   this.playerTwo = playerTwo;
               }
-    
+          
               /**
                * Empty constructor (required)
                */    
               public RockPaperScissorsParticipantsMessage() { }
-    
+          
               /**
                * Constructor, including player info
                * @param one first player
