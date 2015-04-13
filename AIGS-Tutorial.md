@@ -134,7 +134,7 @@ When you click "save and close", the settings are saved in `ClientConfig.xml`. Y
 
 ## Creating the commons classes
 
-In the commons package, we will create three classes and two enumerations, as described below.
+In the commons package, we will create three message classes and two enumerations, as described below.
 
 Note that AIGS uses XML for client-server communication. Any class whose objects are transmitted must contain annotations indicated how they are to be encoded in XML. You will see these annotations in the code below.
 
@@ -152,4 +152,8 @@ Note that AIGS uses XML for client-server communication. Any class whose objects
         @XmlRootElement(name = "RockPaperScissorsSymbol")
         public enum RockPaperScissorsSymbol { None, Rock, Paper, Scissors }
 
-* adsf
+* `Class RockPaperScissorsParticipantsMessage extends Message`
+    * `Message` is in package `org.fhnw.aigs.commons.communication`
+    * This message class is sued to transmit the names of players, for example, so that the client can display the name of the opponent.
+
+
