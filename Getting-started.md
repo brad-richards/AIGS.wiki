@@ -26,7 +26,7 @@ Import existing projects. In Eclipse, for example, use the following steps:
 
 * You will see a list with lots of projects. If you are only going to be working on games (i.e., not on the AIGS platform itself), then check only projects in "Ready-to-go"
 
-    * If you intend to complete the tutorial, be sure to _uncheck_ the Rock-Paper-Scissors project. Why? Because you will create and complete this project in the tutorial.
+    * _Note: The Rock-Paper-Scissors project contains the final result that you will achieve after completing the AIGS tutorial._
 
 * Click "Finish" and the projects should appear in your workspace.
 
