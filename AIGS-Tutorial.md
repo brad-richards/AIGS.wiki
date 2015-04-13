@@ -16,4 +16,47 @@ After each move, the client should display a notification about the winner. Afte
 
 ## Prepare new project
 
-asdfasdfasdfasdf
+You can create a new workspace, or work within the existing AIGS workspace. This tutorial assumes that we are working in a completely new workspace. Within this workspace we create a new project "RockPaperScissors".
+
+![Create a new project](https://github.com/brad-richards/AIGS/blob/gh-pages/images/tutorial/CreateProject.png)
+
+In order to work with the AIGS platform, this project requires access to the AIGS libraries `AIGS_Commons.jar` and `AIGS_BaseClient.jar`. These libraries are available in the AIGS repository, in subdirectory `Ready-to-go/AIGS Server/dist/lib`. For purposes of this tutorial, working in a completely separate workspace:
+
+* Create the subdirectory `lib` in your project, and copy the two JAR-files into this subdirectory.
+
+* If necessary, refresh the project view in your IDE, so that the files are visible.
+
+* Under project properties, add the two libraries to your build path by clicking "Add JARS", as shown below:
+
+![Reference the AIGS libraries](https://github.com/brad-richards/AIGS/blob/gh-pages/images/tutorial/Libraries.png)
+
+## Create the package structure
+
+Create four packages within the project:
+
+* `client` contains the client code
+
+* `server` contains the game logic, and will have to be installed on the AIGS server
+
+* `commons` contains classes common to both client and server; in particular, the communications classes
+
+* `Assets` contains stylesheets, pictures, fonts or other resources used in the GUI. If you will have many assets, you can also create subpackages, for example, `Assets.Images` and `Assets.Stylesheets`.
+
+![Package structure of an AIGS project](https://github.com/brad-richards/AIGS/blob/gh-pages/images/tutorial/Packages.png)
+
+## Create required classes
+
+The basic structure of an AIGS game is given by the framework. Create the following classes:
+
+* In package `RockPaperScissors.client` create `Class Main extends Application`
+    * The JavaFX main class; contains the main method
+    * The contents of this class are nearly identical for all games. If you wish, you can copy it form another AIGS game. We will only change a few lines of code.
+
+* In package `RockPaperScissors.client` create `Class RockPaperScissorsClientGame extends ClientGame`
+    * Import class `ClientGame` from package `org.fhnw.aigs.client`
+    * This class will be responsible for handling messages from the server.
+
+* In package `RockPaperScissors.server` create `Class GameLogic extends Game`
+    * Import class `Game` from package `org.fhnw.aigs.commons`
+    * This class will contain the game logic. One instance of this class will manage each running game on the server.
+
