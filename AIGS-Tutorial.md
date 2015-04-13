@@ -339,5 +339,25 @@ We have already created the main class. We only need very small changes to this 
 
 * The main method, which only calls `launch()`.
 
-The only change we need to make to the earlier version is to create an instance of the playing field (game board), which we will define in an additional class:
+The only changes we need to make to the earlier version are to create an instance of the game board, and to uncomment the reference to our stylesheet. Here is the final `start` method:
 
+    public void start(Stage primaryStage) throws Exception {
+        // Create an instance of a game
+        RockPaperScissorsClientGame clientGame = new RockPaperScissorsClientGame(Main.GAMENAME, Main.VERSION, Main.GAMEMODE);
+
+        // Create an instance of a game-window
+        BaseGameWindow root = new BaseGameWindow(primaryStage, Main.GAMENAME);
+        clientGame.setGameWindow(root);
+        
+        // Load a stylesheet (only if you have created one!)
+        root.getStylesheets().add("/Assets/RockPaperScissors.css");
+        
+        // Create an instance of the game-board (currently just a placeholder
+        RockPaperScissorsBoard board = new RockPaperScissorsBoard(clientGame);
+
+        // Initialize the game
+        root.InitGame(board, clientGame);
+    }
+
+
+asdf
