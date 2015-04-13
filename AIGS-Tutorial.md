@@ -100,4 +100,34 @@ Before starting with the detailed implemention, let us first check that everythi
         }
     }
 
-asdf
+## Using the features of the `GameClient`
+
+The abstract class `GameClient` includes all functionality necessary to connect to the AIGS server. Change the contents of the start method to the following:
+
+    @Override
+    public void start(Stage primaryStage) throws Exception {
+        // Create an instance of a game
+        RockPaperScissorsClientGame clientGame = new RockPaperScissorsClientGame(Main.GAMENAME, Main.VERSION, Main.GAMEMODE);
+
+        // Create an instance of a game-window
+        BaseGameWindow root = new BaseGameWindow(primaryStage, Main.GAMENAME);
+        clientGame.setGameWindow(root);
+        
+        // Load a stylesheet (only if you have created one!)
+        //root.getStylesheets().add("/Assets/Stylesheets/RockPaperScissors.css");
+        
+        // Create an instance of the game-board (currently just a placeholder
+        Label lblGameBoard = new Label("The game board");
+
+        // Initialize the game
+        root.InitGame(lblGameBoard, clientGame);
+    }
+
+
+_Note: You may have to ensure that the correct constructors are implemented in `RockPaperScissorsClientGame` and `GameLogic`. Your IDE will implement these for you; the default implementation is fine._
+
+When you start the game, you will now be presented with an options window.
+
+![Client options window](https://github.com/brad-richards/AIGS/blob/gh-pages/images/tutorial/InitialOptionsWindow.png)
+
+When you click "save and close", the settings are saved in `ClientConfig.xml`. You will then see the start-screen of the game, familiar from the TicTacToe game.
