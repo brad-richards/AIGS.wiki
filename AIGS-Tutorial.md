@@ -138,11 +138,18 @@ In the commons package, we will create three classes and two enumerations, as de
 
 Note that AIGS uses XML for client-server communication. Any class whose objects are transmitted must contain annotations indicated how they are to be encoded in XML. You will see these annotations in the code below.
 
-* Enum GameState defines the possible results of a players move. There are four possibilities: Win, Lose, Draw or None.
+* `enum GameState` defines the possible results of a players move. There are four possibilities: None, Win, Lose, or Draw.
 
         import javax.xml.bind.annotation.XmlRootElement;
         
         @XmlRootElement(name = "GameState")
         public enum GameState { None, Win, Lose, Draw }
 
-* asdrf
+* enum RockPaperScissorsSymbol defines the possible player moves: scissors, rock, paper, or none.
+
+        import javax.xml.bind.annotation.XmlRootElement;
+        
+        @XmlRootElement(name = "RockPaperScissorsSymbol")
+        public enum RockPaperScissorsSymbol { None, Rock, Paper, Scissors }
+
+* adsf
