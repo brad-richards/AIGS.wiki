@@ -64,38 +64,40 @@ The basic structure of an AIGS game is given by the framework. Create the follow
 
 Before starting with the detailed implemention, let us first check that everything is working properly. Enter the code below into the Main class, and run the application. You should see a small window saying "Hello, AIGS!".
 
-`package client;
+    package client;
 
-import org.fhnw.aigs.commons.GameMode;
+    import org.fhnw.aigs.commons.GameMode;
 
-import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.stage.Stage;
+    import javafx.application.Application;
+    import javafx.scene.Scene;
+    import javafx.scene.control.Label;
+    import javafx.stage.Stage;
 
-public class Main extends Application {
-    // Constants
-    public static final String GAMENAME = "RockPaperScissors";
-    public static final GameMode GAMEMODE = GameMode.Multiplayer;
-    public static final String VERSION = "v1.0";
+    public class Main extends Application {
+        // Constants
+        public static final String GAMENAME = "RockPaperScissors";
+        public static final GameMode GAMEMODE = GameMode.Multiplayer;
+        public static final String VERSION = "v1.0";
 
-    /**
-    * The main() method is ignored in correctly deployed JavaFX application.
-    * main() serves only as fallback in case of problems.
-    */
-   public static void main(String[] args) {
-       launch(args);
-   }
+        /**
+        * The main() method is ignored in correctly deployed JavaFX application.
+        * main() serves only as fallback in case of problems.
+        */
+       public static void main(String[] args) {
+           launch(args);
+       }
     
-    /**
-     * Start-Methode for JavaFX
-     */
-    @Override
-    public void start(Stage primaryStage) throws Exception {
-    	Label lblHello = new Label("Hello, AIGS!");
-		Scene scene = new Scene(lblHello, 200, 100);
-		primaryStage.setScene(scene);
-    	primaryStage.setTitle("Hello, AIGS!");
-    	primaryStage.show();
+        /**
+         * Start-Methode for JavaFX
+         */
+        @Override
+        public void start(Stage primaryStage) throws Exception {
+            Label lblHello = new Label("Hello, AIGS!");
+            Scene scene = new Scene(lblHello, 200, 100);
+            primaryStage.setScene(scene);
+            primaryStage.setTitle("Hello, AIGS!");
+            primaryStage.show();
+        }
     }
-}`
+
+asdf
