@@ -60,3 +60,42 @@ The basic structure of an AIGS game is given by the framework. Create the follow
     * Import class `Game` from package `org.fhnw.aigs.commons`
     * This class will contain the game logic. One instance of this class will manage each running game on the server.
 
+## Create the main method and test the client
+
+Before starting with the detailed implemention, let us first check that everything is working properly. Enter the code below into the Main class, and run the application. You should see a small window saying "Hello, AIGS!".
+
+`package client;`
+
+`import org.fhnw.aigs.commons.GameMode;`
+
+`import javafx.application.Application;`
+`import javafx.scene.Scene;`
+`import javafx.scene.control.Label;`
+`import javafx.stage.Stage;`
+
+`public class Main extends Application {`
+    `// Constants`
+    `public static final String GAMENAME = "RockPaperScissors";`
+    `public static final GameMode GAMEMODE = GameMode.Multiplayer;`
+    `public static final String VERSION = "v1.0";`
+
+    `/**`
+    `* The main() method is ignored in correctly deployed JavaFX application.`
+    `* main() serves only as fallback in case of problems.`
+    `*/`
+   `public static void main(String[] args) {`
+       `launch(args);`
+   `}`
+    
+    `/**`
+     `* Start-Methode for JavaFX`
+     `*/`
+    `@Override`
+    `public void start(Stage primaryStage) throws Exception {`
+    	`Label lblHello = new Label("Hello, AIGS!");`
+		`Scene scene = new Scene(lblHello, 200, 100);`
+		`primaryStage.setScene(scene);`
+    	`primaryStage.setTitle("Hello, AIGS!");`
+    	`primaryStage.show();`
+    `}`
+`}`
