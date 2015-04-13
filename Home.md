@@ -6,11 +6,13 @@ AIGS (pronounced "eggs") is a Java based framework to create simple board games 
 
 The most important pages in this Wiki are:
 
-[History, credits and license](History,-credits-and-license)
+[History, credits and license](History,-credits-and-license) - Who created AIGS, how you can use it.
 
-[AIGS Architecture](AIGS-Architecture)
+[AIGS Architecture](AIGS-Architecture) - Overview of how AIGS works.
 
-[AIGS Tutorial](AIGS-Tutorial)
+[Getting started](Getting-started) - How to clone the repository and test that AIGS is working.
+
+[AIGS Tutorial](AIGS-Tutorial) - Step-by-step instructions for creating a simple AIGS project.
 
 This is open source software. You are free to use and modify the software, subject to the license conditions.
 
