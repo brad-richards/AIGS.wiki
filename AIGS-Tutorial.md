@@ -213,4 +213,49 @@ Note that AIGS uses XML for client-server communication. Any class whose objects
                 }    
             }
 
-* asdf
+* `Class RockPaperScissorsSelectionMessage extends Message`
+    * `Message` is in package `org.fhnw.aigs.commons.communication`
+    * This message class is used by the client to inform the server of a user selection, i.e., the player's move.
+
+            @XmlRootElement(name = "RockPaperScissorsSelectionMessage")
+            public class RockPaperScissorsSelectionMessage extends Message {
+                private RockPaperScissorsSymbol symbol;  // The selected move
+                
+                /**
+                 * Returns the symbol
+                 * @return RockPaperScissorsSymbol-Object
+                 */
+                @XmlElement(name = "Symbol")		// Parameter name for XML must be specified for the getter
+                public RockPaperScissorsSymbol getSymbol() {
+                    return symbol;
+                }
+                
+                /**
+                 * Set symbol
+                 * @param symbol RockPaperScissorsSymbol-Object
+                 */
+                public void setSymbol(RockPaperScissorsSymbol symbol) {
+                    this.symbol = symbol;
+                }
+                
+                /**
+                 * Empty constructor (required)
+                 */
+                public RockPaperScissorsSelectionMessage() { }
+                
+                /**
+                 * Constructor with symbol info
+                 * @param symbol Selected symbol
+                 */
+                public RockPaperScissorsSelectionMessage(RockPaperScissorsSymbol symbol) {
+                    super();
+                    this.setSymbol(symbol);
+                }    
+            }
+
+* woof
+
+
+
+
+asdfasdf
