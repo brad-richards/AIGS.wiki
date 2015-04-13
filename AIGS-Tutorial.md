@@ -10,7 +10,7 @@ The GUI is relatively simple: the game requires clickable fields for rock, paper
 
 ![Rock-Paper-Scissors Layout](https://github.com/brad-richards/AIGS/blob/gh-pages/images/tutorial/Layout.png)
 
-There are many possible ways to create the GUI: VBox/HBox, GridPane, perhaps a BorderPane. The solution in this tutorial uses GridPanes, with a visual separatior between the player's and the opponent's information.
+There are many possible ways to create the GUI: VBox/HBox, GridPane, perhaps a BorderPane. The solution in this tutorial uses GridPanes, with a visual separator between the player's and the opponent's information.
 
 After each move, the client should display a notification about the winner. After accepting this notification, the next round begins. This game logic is managed by the server; the client is only responsible for the display.
 
