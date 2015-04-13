@@ -288,7 +288,7 @@ Note that AIGS uses XML for client-server communication. Any class whose objects
                     this.mySymbol = mySymbol;
                 }
                 
-                _**--- other getters and setters ---**_
+                --- other getters and setters ---
                 
                 /**
                  * Empty constructor (required)
@@ -321,8 +321,23 @@ Note that AIGS uses XML for client-server communication. Any class whose objects
                 }
             }
 
-asdfasdfasdf
+## Creating the client logic
 
+### Assets
 
+We require six images: pictures of rock, paper, and scissors; an image for winning; an image for losing; and a background. These are placed in `Assets.Images` (if the subpackage exists), or else in `Assets`. For purposes of this tutorial, you can just copy the files from the AIGS respository, from the Rock-Paper-Scissors solution.
 
-asdfasdf
+We should also create a stylesheet, to improve the appearance of the game. This is places in `Assets.Stylesheets` (if the subpackage exists), or else in `Assets`. Again, for purposes of this tutorial, you can just copy the stylesheet from the AIGS respository, from the Rock-Paper-Scissors solution.
+
+### Class Main
+
+We have already created the main class. We only need very small changes to this class for the final solution. This class contains:
+
+* Three constants expected by the framework, defining the name, version and mode of the game.
+
+* The JavaFX `start` method, to create the GUI.
+
+* The main method, which only calls `launch()`.
+
+The only change we need to make to the earlier version is to create an instance of the playing field (game board), which we will define in an additional class:
+
