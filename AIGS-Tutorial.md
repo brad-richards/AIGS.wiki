@@ -131,3 +131,7 @@ When you start the game, you will now be presented with an options window.
 ![Client options window](https://github.com/brad-richards/AIGS/blob/gh-pages/images/tutorial/InitialOptionsWindow.png)
 
 When you click "save and close", the settings are saved in `ClientConfig.xml`. You will then see the start-screen of the game, familiar from the TicTacToe game.
+
+## Creating the commons-classes
+
+asdfasdf
