@@ -100,7 +100,7 @@ Before starting with the detailed implemention, let us first check that everythi
         }
     }
 
-## Using the features of the `GameClient`
+## Using the features of `GameClient`
 
 The abstract class `GameClient` includes all functionality necessary to connect to the AIGS server. Change the contents of the start method to the following:
 
@@ -132,6 +132,17 @@ When you start the game, you will now be presented with an options window.
 
 When you click "save and close", the settings are saved in `ClientConfig.xml`. You will then see the start-screen of the game, familiar from the TicTacToe game.
 
-## Creating the commons-classes
+## Creating the commons classes
 
-asdfasdf
+In the commons package, we will create three classes and two enumerations, as described below.
+
+Note that AIGS uses XML for client-server communication. Any class whose objects are transmitted must contain annotations indicated how they are to be encoded in XML. You will see these annotations in the code below.
+
+* Enum GameState defines the possible results of a players move. There are four possibilities: Win, Lose, Draw or None.
+
+    import javax.xml.bind.annotation.XmlRootElement;
+
+    @XmlRootElement(name = "GameState")
+    public enum GameState { None, Win, Lose, Draw }
+
+* asdrf
