@@ -140,9 +140,9 @@ Note that AIGS uses XML for client-server communication. Any class whose objects
 
 * Enum GameState defines the possible results of a players move. There are four possibilities: Win, Lose, Draw or None.
 
-    import javax.xml.bind.annotation.XmlRootElement;
-
-    @XmlRootElement(name = "GameState")
-    public enum GameState { None, Win, Lose, Draw }
+        import javax.xml.bind.annotation.XmlRootElement;
+        
+        @XmlRootElement(name = "GameState")
+        public enum GameState { None, Win, Lose, Draw }
 
 * asdrf
