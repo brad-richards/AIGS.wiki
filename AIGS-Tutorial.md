@@ -156,9 +156,6 @@ Note that AIGS uses XML for client-server communication. Any class whose objects
     * `Message` is in package `org.fhnw.aigs.commons.communication`
     * This message class is used by the server to transmit the names of all players to all clients.
 
-            import javax.xml.bind.annotation.XmlRootElement;
-            // and other imports...
-          
             @XmlRootElement(name = "RockPaperScissorsParticipantsMessage")
             public class RockPaperScissorsParticipantsMessage extends Message {
                 // RockPaperScissors has only two players
