@@ -362,7 +362,7 @@ The only changes we need to make to the earlier version are to create an instanc
 
 ### `Class RockPaperScissorsBoard extends GridPane`
 
-This class sets up the main GUI, following the layout planned earlier. GUI code isn't terribly interesting, and can best be understood by seeing the final result:
+This class sets up the main GUI, following the layout planned earlier. GUI code is long but not terribly interesting, and can best be understood by seeing the final result:
 
 --- IMAGE HERE ---
 
@@ -453,33 +453,14 @@ Here is an outline of the class:
                  * set the symbol images (ours and opponent's), including overlays to show results
                  */
                 public void setSymbols(RockPaperScissorsSymbol opponentSymbol, GameState myState, RockPaperScissorsSymbol mySymbol) {
-                    if (myState == GameState.Win) {
-                        opponentField.setSymbol(opponentSymbol, GameState.Lose);
-                        if (mySymbol == RockPaperScissorsSymbol.Rock) {
-                        	rockField.setSymbol(RockPaperScissorsSymbol.Rock, GameState.Win);
-                        } else if (mySymbol == RockPaperScissorsSymbol.Paper) {
-                        	paperField.setSymbol(RockPaperScissorsSymbol.Paper, GameState.Win);
-                        } else {
-                        	scissorsField.setSymbol(RockPaperScissorsSymbol.Scissors, GameState.Win);
-                    	}
-                    } else if (myState == GameState.Lose) {
-                        ...
-                    } else { // The move is a draw, no one wins
-                        ...
-                    }    
+                    ...
                 }
                 
                 /**
                  * Set the labels containing names and points.
                  */
                 public void setNamesAndPoints(String opponentName, int opponentPoints, int myPoints) {
-                        Platform.runLater(new Runnable() {
-                        @Override
-                        public void run() {
-                            opponentLabel.setText(opponentName + ": " + Integer.toString(opponentPoints) + " Points");
-                            myLabel.setText("Ich: " + Integer.toString(myPoints) + " Points");
-                        }
-                    });
+                    ...
                 }
                 
                 /**
@@ -531,6 +512,8 @@ Finally, we have the utility class RockPaperScissorsBoardPane, which is used to 
                 ...
             }
         }
+
+### `Class RockPaperScissorsClientGame extends ClientGame`
 
 asdf
 
