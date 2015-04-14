@@ -354,6 +354,7 @@ The only changes we need to make to the earlier version are to create an instanc
         
         // Create an instance of the game-board (currently just a placeholder
         RockPaperScissorsBoard board = new RockPaperScissorsBoard(clientGame);
+        clientGame.setClientBoard(board);
 
         // Initialize the game
         root.InitGame(board, clientGame);
@@ -596,7 +597,7 @@ The server-side logic is implemented in the class `GameLogic`, which is responsi
 
 ### Class RockPaperScissorsTurn
 
-This class consists only of attribute relevant to a players turn, plus their getters and setters:
+This class consists only of attributes relevant to a players turn, plus their getters and setters:
 
         public class RockPaperScissorsTurn {
             private Player player;                       // Player for this turn 
@@ -736,4 +737,8 @@ Remaining methods in the class are specific to this game, and support the method
             --- remaining helper methods not shown ---
         }
 
-asdf
+## Compilation, packaging and distribution
+
+Once a new game has been created, the server-side logic must be installed on the server. The simplest method is to export all project files (packages `commons` and `server`) into a Runnable JAR file. This JAR-file must then be placed on the server, in the gamelibs directory. The server must now be restarted; it will recognize the server components in the JAR file and accept the new game.
+
+The JAR file can also be used to start clients to play the game.
