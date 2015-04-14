@@ -362,7 +362,7 @@ The only changes we need to make to the earlier version are to create an instanc
 
 ### `Class RockPaperScissorsBoard extends GridPane`
 
-This class sets up the main GUI, following the layout planned earlier. As usual, the GUI code isn't terrible interesting, and can best be understood by seeing the final result:
+This class sets up the main GUI, following the layout planned earlier. GUI code isn't terribly interesting, and can best be understood by seeing the final result:
 
 --- IMAGE HERE ---
 
@@ -402,21 +402,11 @@ Here is an outline of the class:
                     });                
                     
                     paperField.setOnMouseClicked(new EventHandler<MouseEvent>() {
-                        @Override
-                        public void handle(MouseEvent event) {
-                            setSelectedPane(RockPaperScissorsSymbol.Paper);
-                            RockPaperScissorsSelectionMessage msg = new RockPaperScissorsSelectionMessage(RockPaperScissorsSymbol.Paper);
-                            clientGame.sendMessageToServer(msg);
-                        }
+                        ...
                     });
                     
                     scissorsField.setOnMouseClicked(new EventHandler<MouseEvent>() {
-                        @Override
-                        public void handle(MouseEvent event) {
-                            setSelectedPane(RockPaperScissorsSymbol.Scissors);
-                            RockPaperScissorsSelectionMessage msg = new RockPaperScissorsSelectionMessage(RockPaperScissorsSymbol.Scissors);
-                            clientGame.sendMessageToServer(msg);
-                        }
+                        ...
                     });
                 }
                 
@@ -518,6 +508,29 @@ Here is an outline of the class:
                } 
             }
 
+Finally, we have the utility class RockPaperScissorsBoardPane, which is used to display a single symbol (rock, paper or scissors), possibly with an overlay to show win or loss. The details can be found in the tutorial solution; here just an outline:
+
+        public class RockPaperScissorsBoardPane extends Pane {
+            private final ImageView symbolImageView;	// Symbol
+            private final ImageView overlayImageView;	// Overlay
+            
+            public RockPaperScissorsBoardPane() {
+                super();
+                this.symbolImageView = new ImageView();
+                this.overlayImageView = new ImageView();
+                this.getStyleClass().add("rockPaperScisorsField");
+                this.getChildren().add(symbolImageView);
+                this.getChildren().add(overlayImageView);
+            }
+            
+            /**
+             * Set the symbol (rock, paper or scissors) and the overlay
+             * (none, X or check) based on the game status
+             */
+            public void setSymbol(RockPaperScissorsSymbol symbol, GameState state) {
+                ...
+            }
+        }
 
 asdf
 
