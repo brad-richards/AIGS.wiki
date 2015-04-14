@@ -329,7 +329,7 @@ We require six images: pictures of rock, paper, and scissors; an image for winni
 
 We should also create a stylesheet, to improve the appearance of the game. This is places in `Assets.Stylesheets` (if the subpackage exists), or else in `Assets`. Again, for purposes of this tutorial, you can just copy the stylesheet from the AIGS respository, from the Rock-Paper-Scissors solution.
 
-### Class Main
+### `Class Main extends Application`
 
 We have already created the main class. We only need very small changes to this class for the final solution. This class contains:
 
@@ -360,4 +360,164 @@ The only changes we need to make to the earlier version are to create an instanc
     }
 
 
+### `Class RockPaperScissorsBoard extends GridPane`
+
+This class sets up the main GUI, following the layout planned earlier. As usual, the GUI code isn't terrible interesting, and can best be understood by seeing the final result:
+
+--- IMAGE HERE ---
+
+Here is an outline of the class:
+
+            public class RockPaperScissorsBoard extends GridPane {
+                private RockPaperScissorsClientGame clientGame;    // ClientGame object
+                private GridPane fieldsPane;                       // GridPane for selection fields
+                private GridPane opponentPane;                     // GridPane to display opponent's move
+                private Label opponentLabel;                       // Label for opponent name and points
+                private Label myLabel;                             // Label for our name and points
+                private Separator separator;                       // Horizontal line as separator
+                private RockPaperScissorsBoardPane opponentField;  // Pane to display opponent's move
+                private RockPaperScissorsBoardPane rockField;      // Pane to select rock
+                private RockPaperScissorsBoardPane paperField;     // Pane to select paper
+                private RockPaperScissorsBoardPane scissorsField;  // Pane to select scissors
+                
+                /**
+                 * Constructor to build main GUI
+                 * @param clientGame The ClientGame object for this game
+                 */
+                public RockPaperScissorsBoard(RockPaperScissorsClientGame clientGame)
+                {
+                    this.clientGame = clientGame;
+                    
+                    --- create all GUI objects and place them in the layout ---
+                            
+                    // Event handlers for the three selection fields
+                    
+                    rockField.setOnMouseClicked(new EventHandler<MouseEvent>() {
+                        @Override
+                        public void handle(MouseEvent event) {
+                            setSelectedPane(RockPaperScissorsSymbol.Rock);
+                            RockPaperScissorsSelectionMessage msg = new RockPaperScissorsSelectionMessage(RockPaperScissorsSymbol.Rock);
+                            clientGame.sendMessageToServer(msg);
+                        }
+                    });                
+                    
+                    paperField.setOnMouseClicked(new EventHandler<MouseEvent>() {
+                        @Override
+                        public void handle(MouseEvent event) {
+                            setSelectedPane(RockPaperScissorsSymbol.Paper);
+                            RockPaperScissorsSelectionMessage msg = new RockPaperScissorsSelectionMessage(RockPaperScissorsSymbol.Paper);
+                            clientGame.sendMessageToServer(msg);
+                        }
+                    });
+                    
+                    scissorsField.setOnMouseClicked(new EventHandler<MouseEvent>() {
+                        @Override
+                        public void handle(MouseEvent event) {
+                            setSelectedPane(RockPaperScissorsSymbol.Scissors);
+                            RockPaperScissorsSelectionMessage msg = new RockPaperScissorsSelectionMessage(RockPaperScissorsSymbol.Scissors);
+                            clientGame.sendMessageToServer(msg);
+                        }
+                    });
+                }
+                
+                /**
+                 * Reset the formatting for all selection fields, then mark the selected one.
+                 * If nothing is selected, then this just resets the styles; for example, at
+                 * the beginning of a new move.
+                 * This makes use of classes defined in the CSS
+                 * @param symbol Selected symbol
+                 */
+                private void setSelectedPane(RockPaperScissorsSymbol symbol)
+                {
+                    Platform.runLater(new Runnable() {
+                    @Override
+                    public void run() {
+                    	// remove any applied styles
+                        rockField.getStyleClass().remove("rockPaperScissorsField");
+                        rockField.getStyleClass().remove("rockPaperScissorsFieldSelected");
+                        paperField.getStyleClass().remove("rockPaperScissorsField");
+                        paperField.getStyleClass().remove("rockPaperScissorsFieldSelected");
+                        scissorsField.getStyleClass().remove("rockPaperScissorsField");
+                        scissorsField.getStyleClass().remove("rockPaperScissorsFieldSelected");
+                        
+                        // set style as required
+                        if (symbol == RockPaperScissorsSymbol.Paper) {
+                            paperField.getStyleClass().add("rockPaperScissorsFieldSelected");
+                        } else if (symbol == RockPaperScissorsSymbol.Rock) {
+                            rockField.getStyleClass().add("rockPaperScissorsFieldSelected");
+                        } else if (symbol == RockPaperScissorsSymbol.Scissors) {
+                            scissorsField.getStyleClass().add("rockPaperScissorsFieldSelected");
+                        }
+                    }});
+                }
+                
+               /**
+                 * Update the GUI: symbols and descriptive texts
+                 */
+                public void updateGUI(RockPaperScissorsSymbol opponentSymbol, GameState myState, RockPaperScissorsSymbol mySymbol, String opponentName, int opponentPoints, int myPoints){ 
+                    setSymbols(opponentSymbol, myState, mySymbol);
+                    setNamesAndPoints(opponentName, opponentPoints, myPoints);
+                }
+                
+                /**
+                 * set the symbol images (ours and opponent's), including overlays to show results
+                 */
+                public void setSymbols(RockPaperScissorsSymbol opponentSymbol, GameState myState, RockPaperScissorsSymbol mySymbol) {
+                    if (myState == GameState.Win) {
+                        opponentField.setSymbol(opponentSymbol, GameState.Lose);
+                        if (mySymbol == RockPaperScissorsSymbol.Rock) {
+                        	rockField.setSymbol(RockPaperScissorsSymbol.Rock, GameState.Win);
+                        } else if (mySymbol == RockPaperScissorsSymbol.Paper) {
+                        	paperField.setSymbol(RockPaperScissorsSymbol.Paper, GameState.Win);
+                        } else {
+                        	scissorsField.setSymbol(RockPaperScissorsSymbol.Scissors, GameState.Win);
+                    	}
+                    } else if (myState == GameState.Lose) {
+                        ...
+                    } else { // The move is a draw, no one wins
+                        ...
+                    }    
+                }
+                
+                /**
+                 * Set the labels containing names and points.
+                 */
+                public void setNamesAndPoints(String opponentName, int opponentPoints, int myPoints) {
+                        Platform.runLater(new Runnable() {
+                        @Override
+                        public void run() {
+                            opponentLabel.setText(opponentName + ": " + Integer.toString(opponentPoints) + " Points");
+                            myLabel.setText("Ich: " + Integer.toString(myPoints) + " Points");
+                        }
+                    });
+                }
+                
+                /**
+                 * Change text in the window header, to the right of the game name.
+                 * We access the main window via the ClientGame object
+                 */
+                public void setHeader(String text) {
+                    clientGame.getGameWindow().getHeader().setStatusLabelText(text);
+                }
+                
+                /**
+                 * Prepare the client for the next move
+                 * @param message Message to display, from previous move
+                 * @param lastTurn True if this was the last move of the game
+                 */
+               public void nextTurn(String message, boolean lastTurn) {
+                   if (!lastTurn) {
+                	   JOptionPane.showMessageDialog(null, message + "\nClick OK for the next move.", "Move finished", JOptionPane.INFORMATION_MESSAGE);
+                   } else { // last move
+                	   JOptionPane.showMessageDialog(null, message + "\nClick OK to see the winner.", "Move finished", JOptionPane.INFORMATION_MESSAGE);
+                   }
+                   // Reset the displayed selections, to prepare for the next move
+                   setSymbols(RockPaperScissorsSymbol.None, GameState.None, RockPaperScissorsSymbol.None);
+                   setSelectedPane(RockPaperScissorsSymbol.None);
+                   setHeader("Waiting for opponent's move...");
+               } 
+            }
+
+
 asdf
+
