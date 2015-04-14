@@ -1,6 +1,6 @@
 _Before starting this tutorial, ensure that you have a working Java-8 installation and an IDE that support JavaFX. Then follow the directions for cloning the AIGS repository and ensure that AIGS is working on your system._
 
-This tutorial shows how to create a simple game in AIGS, using JavaFX for the client. This is a two-player implementation of [Rock-Paper-Scissors](http://en.wikipedia.org/wiki/Rock-paper-scissors). The finished code is present in the AIGS repository. However, to best understand how to use AIGS, we suggest that you follow the steps described here, to actually create the code yourself.
+This tutorial shows how to create a simple game in AIGS, using JavaFX for the client. This is a two-player implementation of [Rock-Paper-Scissors](http://en.wikipedia.org/wiki/Rock-paper-scissors). The finished code is present in the AIGS repository. However, to best understand how to use AIGS, we suggest that you follow the steps described here, to actually create the code yourself, referring to the finished solution only as necessary.
 
 In order to better show the client-server communication, a game will consist of three rounds. Each round is worth one point. After the three rounds are over, each player will have between 0 and 3 points; the player with the most points is declared as the winner.
 
@@ -515,5 +515,80 @@ Finally, we have the utility class RockPaperScissorsBoardPane, which is used to 
 
 ### `Class RockPaperScissorsClientGame extends ClientGame`
 
-asdf
+This class is responsible for the client-side processing of messages received from the server. The key method is ProcessGameLogic, which is invoked by the AIGS framework whenever a message is received.
 
+        public class RockPaperScissorsClientGame extends ClientGame{
+            private RockPaperScissorsBoard clientBoard;  // Reference to the GUI
+        
+            /**
+             * Getter for clientBoard
+             * @return RockPaperScissorsBoard-Objekt
+             */
+            public RockPaperScissorsBoard getClientBoard() {
+                return clientBoard;
+            }
+        
+            /**
+             * Setter for clientBoard
+             * @param clientBoard RockPaperScissorsBoard-Objekt
+             */
+            public void setClientBoard(RockPaperScissorsBoard clientBoard) {
+                this.clientBoard = clientBoard;
+            }
+            
+            /**
+             * Constructor called to create a new game instance; everything is
+             * handled by the constructor in the superclass
+             * @param gameName Name of the game
+             * @param mode GameMode (SinglePlayer, MultiPlayer)
+             * @param version Program version
+             */
+            public RockPaperScissorsClientGame(String gameName, String version, GameMode mode) {
+                super(gameName, version, mode);
+            }
+        
+            /**
+             * Process server messages
+             * @param message Message from the server; this must be one of
+             * the messages defined in the commons pachage
+             */
+            @Override
+            public void processGameLogic(Message message) {
+                if (message instanceof GameStartMessage) {
+                    gameWindow.fadeOutOverlay();  // Fade in the game board
+                } else if (message instanceof RockPaperScissorsParticipantsMessage) {
+                     // Set opponent's name, and the header
+                    RockPaperScissorsParticipantsMessage msg = (RockPaperScissorsParticipantsMessage)message;
+                    if (msg.getPlayerOne().getName().equals(player.getName())) {
+                        clientBoard.setNamesAndPoints(msg.getPlayerTwo().getName(), 0, 0); 
+                    } else {
+                       clientBoard.setNamesAndPoints(msg.getPlayerOne().getName(), 0, 0);
+                    }
+                    clientBoard.setHeader("Waiting for opponent's move...");
+                } else if (message instanceof RockPaperScissorsResultMessage) {
+                    // Update the GUI to reflect move result; prepare for next round
+                    clientBoard.setHeader("Move is finished");
+                    RockPaperScissorsResultMessage result = (RockPaperScissorsResultMessage) message;
+                    clientBoard.updateGUI(result.getOpponentSymbol(), result.getMyState(), result.getMySymbol(), result.getOpponentName(), result.getOpponentPoints(), result.getMyPoints());
+                    clientBoard.nextTurn(result.getTurnMessage(), result.isIsLastTurn());
+                } else if (message instanceof GameEndsMessage) {  // Standard message from AIGS commons
+                    // Disable GUI, display end-of-game dialog, end program
+                    setNoInteractionAllowed(true);
+                    GameEndsMessage gameEndMessage = (GameEndsMessage) message;
+                    JOptionPane.showMessageDialog(null, gameEndMessage.getReason(), "Game ends", JOptionPane.INFORMATION_MESSAGE);
+                    System.exit(0);
+                }
+            }
+        
+            /**
+             * Called when the game is ready to start
+             */
+            @Override
+            public void onGameReady() {
+                startGame();
+                clientBoard.setHeader("Waiting for opponent's move...");
+            }    
+        }
+
+
+asdf
