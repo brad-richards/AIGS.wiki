@@ -515,7 +515,7 @@ Finally, we have the utility class RockPaperScissorsBoardPane, which is used to 
 
 ### `Class RockPaperScissorsClientGame extends ClientGame`
 
-This class is responsible for the client-side processing of messages received from the server. The key method is ProcessGameLogic, which is invoked by the AIGS framework whenever a message is received.
+This class is responsible for the client-side processing of messages received from the server. The key method is `ProcessGameLogic`, which is invoked by the AIGS framework whenever the client receives a message from the server. The messages may be standard types defined by the AIGS framework (e.g., end-of-game), or else are messages defined by this game in the `commons` package.
 
         public class RockPaperScissorsClientGame extends ClientGame{
             private RockPaperScissorsBoard clientBoard;  // Reference to the GUI
@@ -590,5 +590,150 @@ This class is responsible for the client-side processing of messages received fr
             }    
         }
 
+## Creating the server logic
+
+The server-side logic is implemented in the class `GameLogic`, which is responsible for the overall game handling. For this game, `GameLogic` uses a second class, `RockPaperScissorsTurn`, to represent a player's move.
+
+### Class RockPaperScissorsTurn
+
+This class consists only of attribute relevant to a players turn, plus their getters and setters:
+
+        public class RockPaperScissorsTurn {
+            private Player player;                       // Player for this turn 
+            private boolean hasTurnFinished;             // Whether the turn is finished
+            private RockPaperScissorsSymbol turnSymbol;  // Symbol played (rock, paper, scissors)
+            private int points;                          // Points earned
+            private GameState turnState;                 // Status for this round (won, lost, etc.)
+            private int opponentIndex;                   // Index of the opponent's turn object
+        
+            --- Constructor, getters and setters ---
+        }
+
+### `Class GameLogic extends Game`
+    * `Game` is in package `org.fhnw.aigs.commons`
+    * The `initialize` method initializes the game, selects the player who will move first, and starts the game
+    * The `processGameLogic` method processes messages received from the clients
+    * The `checkForWinningCondition` method checks after each received turn, to see if the round is over
+
+Remaining methods in the class are specific to this game, and support the methods listed above. Here are the most important parts of the code:
+
+
+        public class GameLogic extends Game {
+            public static final String GAMENAME = "RockPaperScissors"; // Must match the value in client.Main
+            public static final String VERSION = "v1.1";               // Server-logic version
+            public static final int MINNUMBEROFPLAYERS = 2;            // Number of players required for a game
+            public static final int NUMBEROFTURNS = 3;                 // Game is over after this many turns
+        
+            private ArrayList<RockPaperScissorsTurn> turnPlayers;      // List of all player-turns
+            private int turnNumber;                                    // Current turn number
+            private boolean lastTurn;                                  // Whether this is the last turn
+        
+            /**
+             * Empty constructor (required); work handled by the superclass
+             */
+            public GameLogic() {
+                super(GameLogic.GAMENAME, GameLogic.VERSION, GameLogic.MINNUMBEROFPLAYERS);
+            }
+        
+            /**
+             * Initialize the game
+             */
+            @Override
+            public void initialize() {
+                turnPlayers = new ArrayList<>();
+                RockPaperScissorsTurn turn = null;
+                // Create turn-object for each player
+                for (int i = 0; i < players.size(); i++) {
+                    turn = new RockPaperScissorsTurn(players.get(i));
+                    turnPlayers.add(turn);
+                }
+                turnNumber = 1;
+                lastTurn = false;
+        
+                // For this particular game, the order of players is irrelevant; all players must play before the results are reveals.
+                // However, the AIGS-Framework requires that we specify a player to start.
+                setCurrentPlayer(getRandomPlayer());
+        
+                // Start the game
+                startGame();
+        
+                // Inform all players that the game has started
+                RockPaperScissorsParticipantsMessage identification = new RockPaperScissorsParticipantsMessage(turnPlayers.get(0).getPlayer(), turnPlayers.get(1).getPlayer());
+                sendMessageToAllPlayers(identification);
+            }
+        
+            /**
+             * Process messages from the clients.
+             * @param msg Message from client; messages types are defined in the commons package
+             * @param player Player who sent the message
+             */
+            @Override
+            public void processGameLogic(Message msg, Player player) {
+                if (msg instanceof RockPaperScissorsSelectionMessage) {
+                    if (turnNumber == NUMBEROFTURNS)
+                        lastTurn = true;
+        
+                    RockPaperScissorsSelectionMessage castMsg = (RockPaperScissorsSelectionMessage) msg;
+                    // Locate the turn-object for this player, and set the symbol from the message
+                    for (int i = 0; i < turnPlayers.size(); i++) {
+                        if (turnPlayers.get(i).getPlayerID() == player.getId()) {
+                            turnPlayers.get(i).setTurnSymbol(castMsg.getSymbol());
+                            turnPlayers.get(i).setTurnFinished(true);
+                            break;
+                        }
+                    }
+                    // Checking for a winner is handled in checkForWinningCondition
+                }
+            }
+        
+            /**
+             * This method is called after every player move, to see if the round is over
+             */
+            @Override
+            public void checkForWinningCondition() {
+                if (allPlayersFinished() == true) {
+                    // If all players have made their moves, determine the round winner (-1 = draw)
+                    int winnerIndex = calculateTurnWinner();
+        
+                    // Send player-specific message to all players
+                    RockPaperScissorsResultMessage result = null;
+                    String messageText = "";
+                    RockPaperScissorsTurn me = null;
+                    RockPaperScissorsTurn opponent = null;
+                    for (int i = 0; i < turnPlayers.size(); i++) {
+                        me = turnPlayers.get(i);
+                        opponent = turnPlayers.get(me.getOpponentIndex());
+                        if (winnerIndex == -1) { // if a draw
+                            messageText = "Two times " + GameLogic.printSymbol(me.getTurnSymbol()) + ". Draw!";
+                        } else if (i == winnerIndex) { // this player won
+                            messageText = GameLogic.printSymbol(me.getTurnSymbol()) + " beats " + GameLogic.printSymbol(opponent.getTurnSymbol()) + ". " + me.getPlayerName() + " wins!";
+                        } else { // opponent won
+                            messageText = GameLogic.printSymbol(opponent.getTurnSymbol()) + " beats " + GameLogic.printSymbol(me.getTurnSymbol()) + ". " + opponent.getPlayerName() + " wins!";
+                        }
+                        result = new RockPaperScissorsResultMessage(me.getTurnState(), lastTurn, me.getTurnSymbol(), opponent.getTurnSymbol(), opponent.getPlayerName(), me.getPoints(), opponent.getPoints(), turnNumber, messageText);
+                        sendMessageToPlayer(result, me.getPlayer()); // Send message to player
+                    }
+        
+                    // Reset the turn objects for the next round
+                    for (int i = 0; i < turnPlayers.size(); i++) {
+                        turnPlayers.get(i).nextTurn();
+                    }
+                    turnNumber++;
+        
+                    if (lastTurn) {
+                        RockPaperScissorsTurn winner = calculateGameWinner();
+                        GameEndsMessage endMessage = null;
+                        if (winner == null) { // If a draw over all rounds
+                            endMessage = new GameEndsMessage("Draw!");
+                        } else {
+                            endMessage = new GameEndsMessage(winner.getPlayerName() + " won with " + Integer.toString(winner.getPoints()) + " rounds.");
+                        }
+                        sendMessageToAllPlayers(endMessage);
+                    }
+                }
+            }
+        
+            --- remaining helper methods not shown ---
+        }
 
 asdf
