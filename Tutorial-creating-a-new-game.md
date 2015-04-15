@@ -1,4 +1,4 @@
-_Before starting this tutorial, ensure that you have a working Java-8 installation and an IDE that support JavaFX. Then follow the directions for cloning the AIGS repository and ensure that AIGS is working on your system._
+_Before starting this tutorial, ensure that you have a working Java-8 installation and an IDE that support JavaFX. Then follow the directions for cloning the AIGS repository, as described in [Getting started](Getting-started), and ensure that AIGS is working on your system._
 
 This tutorial shows how to create a simple game in AIGS, using JavaFX for the client. This is a two-player implementation of [Rock-Paper-Scissors](http://en.wikipedia.org/wiki/Rock-paper-scissors). The finished code is present in the AIGS repository. However, to best understand how to use AIGS, we suggest that you follow the steps described here, to actually create the code yourself, referring to the finished solution only as necessary.
 
