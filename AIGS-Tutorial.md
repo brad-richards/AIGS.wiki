@@ -365,7 +365,7 @@ The only changes we need to make to the earlier version are to create an instanc
 
 This class sets up the main GUI, following the layout planned earlier. GUI code is long but not terribly interesting, and can best be understood by seeing the final result:
 
---- IMAGE HERE ---
+![The finished GUI](https://github.com/brad-richards/AIGS/blob/gh-pages/images/tutorial/RockPaperScissors_GUI.png)
 
 Here is an outline of the class:
 
