@@ -12,7 +12,7 @@ The most important pages in this Wiki are:
 
 [Getting started](Getting-started) - How to clone the repository and test that AIGS is working.
 
-[AIGS Tutorial: Creating a new game](AIGS-Tutorial) - Step-by-step instructions for creating a simple AIGS project.
+[AIGS Tutorial: Creating a new game](AIGS-Tutorial:-Creating-a-new-game) - Step-by-step instructions for creating a simple AIGS project.
 
 This is open source software. You are free to use and modify the software, subject to the license conditions.
 
