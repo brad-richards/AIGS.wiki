@@ -80,3 +80,23 @@ To create a computer player for RockPaperScissors, we will do the following:
         }
 
 * Complete the logic in the AIplayer to calculate the moves, and to send the appropriate message to the server. In this case, we just select randomly - pretty brainless!
+
+        import org.fhnw.aigs.RockPaperScissors.commons.RockPaperScissorsSelectionMessage;
+        import org.fhnw.aigs.RockPaperScissors.commons.RockPaperScissorsSymbol;
+        import org.fhnw.aigs.client.gameHandling.ClientGame;
+        
+        public class AIplayer {
+            ClientGame clientGame;
+        
+            public AIplayer(ClientGame clientGame) {
+                this.clientGame = clientGame;
+            }
+        
+            public void makeMove() {
+                int symbolNumber = (int) (Math.random() * 3.0) + 1;
+                RockPaperScissorsSymbol selectedSymbol = RockPaperScissorsSymbol.values()[symbolNumber];
+                
+                RockPaperScissorsSelectionMessage msg = new RockPaperScissorsSelectionMessage(selectedSymbol);
+                clientGame.sendMessageToServer(msg);
+            }
+        }
