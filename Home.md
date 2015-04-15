@@ -4,15 +4,15 @@
 
 AIGS (pronounced "eggs") is a Java based framework to create simple board games like Chess, TicTacToe or Minesweeper. It is meant as a teaching tool for programming students who are moving from simple exercises to more complex programs. AIGS can be used as a basis for exercises in GUI programming, network communication and general Java programming.
 
-The most important pages in this Wiki are:
+To understand and use AIGS, you should read the Wiki documents in the following order:
 
-[History, credits and license](History,-credits-and-license) - Who created AIGS, how you can use it.
+* [History, credits and license](History,-credits-and-license) - Who created AIGS, how you can use it.
 
-[AIGS Architecture](AIGS-Architecture) - Overview of how AIGS works.
+* [AIGS Architecture](AIGS-Architecture) - Overview of how AIGS works.
 
-[Getting started](Getting-started) - How to clone the repository and test that AIGS is working.
+* [Getting started](Getting-started) - How to clone the repository and test that AIGS is working.
 
-[AIGS Tutorial: Creating a new game](Tutorial-creating-a-new-game) - Step-by-step instructions for creating a simple AIGS project.
+* [AIGS Tutorial: Creating a new game](Tutorial-creating-a-new-game) - Step-by-step instructions for creating a simple AIGS project.
 
 This is open source software. You are free to use and modify the software, subject to the license conditions.
 
