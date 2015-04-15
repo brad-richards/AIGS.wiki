@@ -14,6 +14,8 @@ To understand and use AIGS, you should read the Wiki documents in the following 
 
 * [AIGS Tutorial: Creating a new game](Tutorial-creating-a-new-game) - Step-by-step instructions for creating a simple AIGS project.
 
+* [AIGS Tutorial: Adding a client to an existing game](Tutorial-adding-a-client-to-an-existing-game) - Gives an overview of how to replace user-interaction with a computer player, and an example using the client created in the first tutorial.
+
 This is open source software. You are free to use and modify the software, subject to the license conditions.
 
 We are not looking for direct code submissions to this repository, because a primary goal is to keep the AIGS platform simple. If you find errors, or wish to propose additional features, your suggestions are welcome.
