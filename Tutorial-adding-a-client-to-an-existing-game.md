@@ -100,3 +100,5 @@ To create a computer player for RockPaperScissors, we will do the following:
                 clientGame.sendMessageToServer(msg);
             }
         }
+
+That's it! The challenge, of course, is to make your computer player intelligent.
